@@ -1,0 +1,13 @@
+● kylin-ops-agent-worker.service - Kylin Ops Agent Worker
+     Loaded: loaded (/etc/systemd/system/kylin-ops-agent-worker.service; enabled; preset: disabled)
+     Active: active (running) since Mon 2026-06-22 10:51:46 CST; 6min ago
+   Main PID: 3033874 (kylin-ops-agent)
+      Tasks: 2 (limit: 73396)
+     Memory: 97.5M ()
+     CGroup: /system.slice/kylin-ops-agent-worker.service
+             └─3033874 /opt/kylin-ops-agent/venv/bin/python3 /opt/kylin-ops-agent/venv/bin/kylin-ops-agent-worker
+
+Jun 22 10:51:46 win000k10091 systemd[1]: Started Kylin Ops Agent Worker.
+Jun 22 10:51:48 win000k10091 kylin-ops-agent-worker[3033874]: /opt/kylin-ops-agent/venv/lib64/python3.11/site-packages/langgraph/cache/base/__init__.py:8: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+Jun 22 10:51:48 win000k10091 kylin-ops-agent-worker[3033874]:   from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+Jun 22 10:58:04 win000k10091 sudo[3038085]: kylin-agent : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/kylin-agent-sudo-wrapper file-delete /var/log/kylin-agent-sim

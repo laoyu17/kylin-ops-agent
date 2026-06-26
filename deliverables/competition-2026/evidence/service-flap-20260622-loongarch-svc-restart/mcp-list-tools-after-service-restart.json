@@ -1,0 +1,31 @@
+{
+  "serverInfo": {
+    "name": "kylin-ops-agent",
+    "title": null,
+    "version": "0.1.0"
+  },
+  "protocolVersion": "2025-06-18",
+  "tool_count": 19,
+  "tool_names": [
+    "os.get_system_overview",
+    "os.get_disk_usage",
+    "os.find_large_files",
+    "os.get_zombie_processes",
+    "os.get_open_ports",
+    "os.get_failed_services",
+    "os.get_recent_journal",
+    "service.status",
+    "file.read",
+    "file.stat",
+    "file.diff",
+    "shell.run_readonly",
+    "audit.query_trace",
+    "rag.search_docs",
+    "rag.open_doc_chunk",
+    "kylin.get_os_release",
+    "kylin.get_arch",
+    "kylin.get_panshi_mode",
+    "kylin.get_maintenance_mode"
+  ],
+  "forbidden_tools_present": []
+}

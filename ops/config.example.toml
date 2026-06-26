@@ -1,0 +1,33 @@
+api_host = "127.0.0.1"
+api_port = 8000
+database_url = "sqlite:////var/lib/kylin-ops-agent/app.db"
+app_root = "/opt/kylin-ops-agent/current"
+release_root = "/opt/kylin-ops-agent/releases"
+frontend_dist_dir = "/opt/kylin-ops-agent/current/frontend/dist"
+rag_source_paths = [
+  "/opt/kylin-ops-agent/current/比赛要求.md",
+  "/opt/kylin-ops-agent/current/设计方案.md.txt",
+  "/opt/kylin-ops-agent/current/DeepSeekAPI使用.md",
+  "/opt/kylin-ops-agent/current/麒麟官方文档",
+]
+runtime_data_dir = "/var/lib/kylin-ops-agent"
+runtime_log_dir = "/var/log/kylin-ops-agent"
+task_lease_sec = 60
+task_heartbeat_sec = 20
+action_lease_sec = 60
+rag_chunker_version = "heading-v1"
+allowed_cors_origins = ["http://127.0.0.1:5173", "http://localhost:5173"]
+deepseek_base_url = "https://api.deepseek.com"
+agent_a_model = "deepseek-v4-flash"
+agent_b_model = "deepseek-v4-flash"
+agent_c_model = "deepseek-v4-flash"
+thinking_enabled = true
+reasoning_effort_agent_a = "high"
+reasoning_effort_agent_b = "max"
+reasoning_effort_agent_c = "high"
+sudo_wrapper_path = "/usr/local/bin/kylin-agent-sudo-wrapper"
+sudo_wrapper_allowlist_path = "/etc/kylin-ops-agent/sudo-wrapper-allowlist.toml"
+report_host_id = "remote-kylin-host"
+unsafe_shell_enabled = false
+shell_readonly_allowlist = ["cat", "df", "du", "find", "grep", "head", "journalctl", "ls", "lsof", "ps", "sed", "ss", "stat", "systemctl", "tail", "uname", "whoami"]
+shell_reviewed_allowlist = ["cp", "file-delete", "install", "journal-vacuum-days", "journalctl", "mkdir", "mv", "systemctl-restart"]

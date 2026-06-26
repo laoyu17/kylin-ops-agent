@@ -1,0 +1,3 @@
+Defaults:kylin-agent !requiretty
+Cmnd_Alias KYLIN_AGENT_WRAPPER = /usr/local/bin/kylin-agent-sudo-wrapper *
+kylin-agent ALL=(root) NOPASSWD: KYLIN_AGENT_WRAPPER

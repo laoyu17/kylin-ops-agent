@@ -1,0 +1,95 @@
+{
+  "call_tool": {
+    "arguments": {},
+    "isError": false,
+    "name": "kylin.get_arch",
+    "tool_payload": {
+      "evidence_tags": [
+        "kylin"
+      ],
+      "exit_code": 0,
+      "redacted_excerpt": "loongarch64\n",
+      "structured_output_json": {
+        "argv": [
+          "uname",
+          "-m"
+        ],
+        "exit_code": 0
+      },
+      "summary": "Collected architecture."
+    }
+  },
+  "captured_at": "2026-06-22T05:55:02.015519+00:00",
+  "deployment_current_realpath": "/opt/kylin-ops-agent/releases/20260622140000",
+  "env_keys_present": [
+    "KYLIN_AGENT_API_AUTH_TOKEN",
+    "KYLIN_AGENT_DATABASE_URL",
+    "KYLIN_AGENT_DEEPSEEK_API_KEY"
+  ],
+  "forbidden_tools_checked": [
+    "file.delete",
+    "file.backup",
+    "shell.run_reviewed"
+  ],
+  "forbidden_tools_present": [],
+  "host": "win000k10091",
+  "initialize_result": {
+    "capabilities": {
+      "completions": null,
+      "experimental": {},
+      "logging": null,
+      "prompts": {
+        "listChanged": false
+      },
+      "resources": {
+        "listChanged": false,
+        "subscribe": false
+      },
+      "tools": {
+        "listChanged": false
+      }
+    },
+    "instructions": null,
+    "meta": null,
+    "protocolVersion": "2025-06-18",
+    "serverInfo": {
+      "name": "kylin-ops-agent",
+      "title": null,
+      "version": "0.1.0"
+    }
+  },
+  "machine": "loongarch64",
+  "mcp_sdk_version": "1.12.4",
+  "protocol_steps": [
+    "initialize",
+    "list_tools",
+    "call_tool:kylin.get_arch"
+  ],
+  "python": "3.11.6",
+  "server_command": "/opt/kylin-ops-agent/venv/bin/kylin-ops-agent-mcp",
+  "server_cwd": "/opt/kylin-ops-agent/current",
+  "server_package_version": "0.1.0",
+  "server_stderr": "Processing request of type ListToolsRequest\nProcessing request of type CallToolRequest\n",
+  "tool_count": 19,
+  "tool_names": [
+    "os.get_system_overview",
+    "os.get_disk_usage",
+    "os.find_large_files",
+    "os.get_zombie_processes",
+    "os.get_open_ports",
+    "os.get_failed_services",
+    "os.get_recent_journal",
+    "service.status",
+    "file.read",
+    "file.stat",
+    "file.diff",
+    "shell.run_readonly",
+    "audit.query_trace",
+    "rag.search_docs",
+    "rag.open_doc_chunk",
+    "kylin.get_os_release",
+    "kylin.get_arch",
+    "kylin.get_panshi_mode",
+    "kylin.get_maintenance_mode"
+  ]
+}

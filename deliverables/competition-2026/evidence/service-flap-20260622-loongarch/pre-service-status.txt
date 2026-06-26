@@ -1,0 +1,11 @@
+× kylin-agent-demo-flap.service - Kylin Agent demo service that fails once
+     Loaded: loaded (/etc/systemd/system/kylin-agent-demo-flap.service; disabled; preset: disabled)
+     Active: failed (Result: exit-code) since Mon 2026-06-22 13:47:41 CST; 20s ago
+   Duration: 4ms
+    Process: 3136475 ExecStart=/var/tmp/kylin-agent-sim/service-flap/demo-flap.sh (code=exited, status=42)
+   Main PID: 3136475 (code=exited, status=42)
+
+Jun 22 13:47:41 win000k10091 systemd[1]: Started Kylin Agent demo service that fails once.
+Jun 22 13:47:41 win000k10091 demo-flap.sh[3136475]: simulated one-time startup failure
+Jun 22 13:47:41 win000k10091 systemd[1]: kylin-agent-demo-flap.service: Main process exited, code=exited, status=42/n/a
+Jun 22 13:47:41 win000k10091 systemd[1]: kylin-agent-demo-flap.service: Failed with result 'exit-code'.

@@ -1,0 +1,11 @@
+● kylin-agent-demo-flap.service - Kylin Agent demo service that fails once
+     Loaded: loaded (/etc/systemd/system/kylin-agent-demo-flap.service; disabled; preset: disabled)
+     Active: active (running) since Mon 2026-06-22 14:12:53 CST; 59s ago
+   Main PID: 3152093 (bash)
+      Tasks: 2 (limit: 73396)
+     Memory: 608.0K ()
+     CGroup: /system.slice/kylin-agent-demo-flap.service
+             ├─3152093 bash /var/tmp/kylin-agent-sim/service-flap/demo-flap.sh
+             └─3152094 sleep 60
+
+Jun 22 14:12:53 win000k10091 systemd[1]: Started Kylin Agent demo service that fails once.

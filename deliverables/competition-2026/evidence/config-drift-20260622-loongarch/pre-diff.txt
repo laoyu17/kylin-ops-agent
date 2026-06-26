@@ -1,0 +1,16 @@
+--- /var/log/kylin-agent-sim/config-drift/nginx.conf.baseline
++++ /var/log/kylin-agent-sim/config-drift/nginx.conf.current
+@@ -1,7 +1,8 @@
+-worker_processes auto;
+-events { worker_connections 1024; }
++worker_processes 1;
++events { worker_connections 64; }
+ http {
+-    server_tokens off;
+-    keepalive_timeout 65;
+-    client_max_body_size 16m;
++    server_tokens on;
++    keepalive_timeout 5;
++    client_max_body_size 256m;
++    add_header X-Debug "temporary drift";
+ }

@@ -1,0 +1,1 @@
+1.0G	/var/log/kylin-agent-sim

@@ -1,0 +1,17 @@
+enabled_commands = [
+  "systemctl-status",
+  "systemctl-restart",
+  "journal-disk-usage",
+  "journal-tail",
+  "journal-vacuum-days",
+  "file-delete",
+  "file-stat",
+  "file-backup",
+  "file-diff",
+  "mm-cli-status",
+  "mm-cli-maintenance-status",
+]
+allowed_roots = ["/etc", "/var/log", "/var/lib", "/opt"]
+allowed_services = ["sshd", "nginx", "docker", "kylin-agent-demo-flap.service", "kylin-ops-agent-api.service", "kylin-ops-agent-worker.service"]
+max_journal_tail_lines = 500
+max_journal_vacuum_days = 30

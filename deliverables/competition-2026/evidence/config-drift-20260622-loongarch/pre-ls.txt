@@ -1,0 +1,6 @@
+total 12
+drwxr-xr-x 2 root root  89 Jun 22 13:38 .
+drwxr-xr-x 3 root root  26 Jun 22 13:38 ..
+-rw-r--r-- 1 root root 147 Jun 22 13:38 nginx.conf.baseline
+-rw-r--r-- 1 root root 183 Jun 22 13:38 nginx.conf.current
+-rw-r--r-- 1 root root 574 Jun 22 13:38 scenario-manifest.json

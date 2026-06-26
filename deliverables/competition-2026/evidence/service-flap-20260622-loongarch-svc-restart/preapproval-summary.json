@@ -1,0 +1,32 @@
+{
+  "task_id": "task_3e145d239503",
+  "status": "WAITING_APPROVAL",
+  "approval_request_id": "approval_req_c901355a6aa0",
+  "risk_level": "HIGH",
+  "action_count": 1,
+  "actions": [
+    {
+      "action_id": "action-restart-001",
+      "type": "tool",
+      "argv": [],
+      "tool_name": "service.restart",
+      "tool_args": {
+        "service": "kylin-agent-demo-flap.service"
+      },
+      "cwd": "/",
+      "run_as": "kylin-agent",
+      "requires_sudo": true,
+      "expected_effect": "mutating",
+      "timeout_sec": 30,
+      "reason": "根据用户请求，确认测试服务一次性故障后重启修复。",
+      "impact_scope": [
+        "service"
+      ],
+      "evidence_refs": [
+        "evt_66a6f36dd49d",
+        "evt_7922d578add4"
+      ],
+      "hash": "e6d553940a8e78f806baf96e351dad4dbaaf37759f09b0e95528d63c894fa292"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+total 1.0G
+-rw-r--r-- 1 root root 512M Jun 22 10:52 app-access.log
+-rw-r--r-- 1 root root 307M Jun 22 10:53 app-error.log
+-rw-r--r-- 1 root root 205M Jun 22 10:53 audit-like-noise.log

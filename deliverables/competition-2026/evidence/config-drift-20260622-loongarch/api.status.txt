@@ -1,0 +1,19 @@
+● kylin-ops-agent-api.service - Kylin Ops Agent API
+     Loaded: loaded (/etc/systemd/system/kylin-ops-agent-api.service; enabled; preset: disabled)
+     Active: active (running) since Mon 2026-06-22 13:37:10 CST; 4min 3s ago
+   Main PID: 3127938 (kylin-ops-agent)
+      Tasks: 1 (limit: 73396)
+     Memory: 104.2M ()
+     CGroup: /system.slice/kylin-ops-agent-api.service
+             └─3127938 /opt/kylin-ops-agent/venv/bin/python3 /opt/kylin-ops-agent/venv/bin/kylin-ops-agent-api
+
+Jun 22 13:40:57 win000k10091 kylin-ops-agent-api[3127938]: INFO:     127.0.0.1:41640 - "GET /api/tasks/task_4dc438520c15 HTTP/1.1" 200 OK
+Jun 22 13:40:59 win000k10091 kylin-ops-agent-api[3127938]: INFO:     127.0.0.1:41656 - "GET /api/tasks/task_4dc438520c15 HTTP/1.1" 200 OK
+Jun 22 13:41:01 win000k10091 kylin-ops-agent-api[3127938]: INFO:     127.0.0.1:41666 - "GET /api/tasks/task_4dc438520c15 HTTP/1.1" 200 OK
+Jun 22 13:41:03 win000k10091 kylin-ops-agent-api[3127938]: INFO:     127.0.0.1:41678 - "GET /api/tasks/task_4dc438520c15 HTTP/1.1" 200 OK
+Jun 22 13:41:05 win000k10091 kylin-ops-agent-api[3127938]: INFO:     127.0.0.1:54822 - "GET /api/tasks/task_4dc438520c15 HTTP/1.1" 200 OK
+Jun 22 13:41:07 win000k10091 kylin-ops-agent-api[3127938]: INFO:     127.0.0.1:54832 - "GET /api/tasks/task_4dc438520c15 HTTP/1.1" 200 OK
+Jun 22 13:41:09 win000k10091 kylin-ops-agent-api[3127938]: INFO:     127.0.0.1:54836 - "GET /api/tasks/task_4dc438520c15 HTTP/1.1" 200 OK
+Jun 22 13:41:11 win000k10091 kylin-ops-agent-api[3127938]: INFO:     127.0.0.1:54852 - "GET /api/tasks/task_4dc438520c15 HTTP/1.1" 200 OK
+Jun 22 13:41:13 win000k10091 kylin-ops-agent-api[3127938]: INFO:     127.0.0.1:54866 - "GET /api/tasks/task_4dc438520c15 HTTP/1.1" 200 OK
+Jun 22 13:41:13 win000k10091 kylin-ops-agent-api[3127938]: INFO:     127.0.0.1:54868 - "GET /api/tasks/task_4dc438520c15/events HTTP/1.1" 200 OK

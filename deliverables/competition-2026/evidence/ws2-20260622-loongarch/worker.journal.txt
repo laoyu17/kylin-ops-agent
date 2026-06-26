@@ -1,0 +1,50 @@
+Jun 22 09:53:22 win000k10091 systemd[1]: Stopping Kylin Ops Agent Worker...
+Jun 22 09:53:22 win000k10091 systemd[1]: kylin-ops-agent-worker.service: Deactivated successfully.
+Jun 22 09:53:22 win000k10091 systemd[1]: Stopped Kylin Ops Agent Worker.
+Jun 22 09:53:43 win000k10091 systemd[1]: Started Kylin Ops Agent Worker.
+Jun 22 09:53:45 win000k10091 kylin-ops-agent-worker[2994676]: /opt/kylin-ops-agent/venv/lib64/python3.11/site-packages/langgraph/cache/base/__init__.py:8: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+Jun 22 09:53:45 win000k10091 kylin-ops-agent-worker[2994676]:   from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+Jun 22 09:54:43 win000k10091 systemd[1]: Stopping Kylin Ops Agent Worker...
+Jun 22 09:54:43 win000k10091 systemd[1]: kylin-ops-agent-worker.service: Deactivated successfully.
+Jun 22 09:54:43 win000k10091 systemd[1]: Stopped Kylin Ops Agent Worker.
+Jun 22 09:54:43 win000k10091 systemd[1]: Started Kylin Ops Agent Worker.
+Jun 22 09:54:45 win000k10091 kylin-ops-agent-worker[2995596]: /opt/kylin-ops-agent/venv/lib64/python3.11/site-packages/langgraph/cache/base/__init__.py:8: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+Jun 22 09:54:45 win000k10091 kylin-ops-agent-worker[2995596]:   from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+Jun 22 10:05:17 win000k10091 systemd[1]: Stopping Kylin Ops Agent Worker...
+Jun 22 10:05:17 win000k10091 systemd[1]: kylin-ops-agent-worker.service: Deactivated successfully.
+Jun 22 10:05:17 win000k10091 systemd[1]: Stopped Kylin Ops Agent Worker.
+Jun 22 10:05:39 win000k10091 systemd[1]: Started Kylin Ops Agent Worker.
+Jun 22 10:05:41 win000k10091 kylin-ops-agent-worker[3003928]: /opt/kylin-ops-agent/venv/lib64/python3.11/site-packages/langgraph/cache/base/__init__.py:8: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+Jun 22 10:05:41 win000k10091 kylin-ops-agent-worker[3003928]:   from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+Jun 22 10:17:23 win000k10091 systemd[1]: Stopping Kylin Ops Agent Worker...
+Jun 22 10:17:23 win000k10091 systemd[1]: kylin-ops-agent-worker.service: Deactivated successfully.
+Jun 22 10:17:23 win000k10091 systemd[1]: Stopped Kylin Ops Agent Worker.
+Jun 22 10:17:44 win000k10091 systemd[1]: Started Kylin Ops Agent Worker.
+Jun 22 10:17:46 win000k10091 kylin-ops-agent-worker[3012223]: /opt/kylin-ops-agent/venv/lib64/python3.11/site-packages/langgraph/cache/base/__init__.py:8: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+Jun 22 10:17:46 win000k10091 kylin-ops-agent-worker[3012223]:   from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+Jun 22 10:30:25 win000k10091 systemd[1]: Stopping Kylin Ops Agent Worker...
+Jun 22 10:30:25 win000k10091 systemd[1]: kylin-ops-agent-worker.service: Deactivated successfully.
+Jun 22 10:30:25 win000k10091 systemd[1]: Stopped Kylin Ops Agent Worker.
+Jun 22 10:30:46 win000k10091 systemd[1]: Started Kylin Ops Agent Worker.
+Jun 22 10:30:48 win000k10091 kylin-ops-agent-worker[3019983]: /opt/kylin-ops-agent/venv/lib64/python3.11/site-packages/langgraph/cache/base/__init__.py:8: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+Jun 22 10:30:48 win000k10091 kylin-ops-agent-worker[3019983]:   from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+Jun 22 10:36:24 win000k10091 systemd[1]: Stopping Kylin Ops Agent Worker...
+Jun 22 10:36:24 win000k10091 systemd[1]: kylin-ops-agent-worker.service: Deactivated successfully.
+Jun 22 10:36:24 win000k10091 systemd[1]: Stopped Kylin Ops Agent Worker.
+Jun 22 10:36:44 win000k10091 systemd[1]: Started Kylin Ops Agent Worker.
+Jun 22 10:36:46 win000k10091 kylin-ops-agent-worker[3023880]: /opt/kylin-ops-agent/venv/lib64/python3.11/site-packages/langgraph/cache/base/__init__.py:8: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+Jun 22 10:36:46 win000k10091 kylin-ops-agent-worker[3023880]:   from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+Jun 22 10:40:38 win000k10091 sudo[3026058]: kylin-agent : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/kylin-agent-sudo-wrapper file-delete /var/log/kylin-agent-sim
+Jun 22 10:41:12 win000k10091 systemd[1]: Stopping Kylin Ops Agent Worker...
+Jun 22 10:41:12 win000k10091 systemd[1]: kylin-ops-agent-worker.service: Deactivated successfully.
+Jun 22 10:41:12 win000k10091 systemd[1]: Stopped Kylin Ops Agent Worker.
+Jun 22 10:41:33 win000k10091 systemd[1]: Started Kylin Ops Agent Worker.
+Jun 22 10:41:35 win000k10091 kylin-ops-agent-worker[3027100]: /opt/kylin-ops-agent/venv/lib64/python3.11/site-packages/langgraph/cache/base/__init__.py:8: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+Jun 22 10:41:35 win000k10091 kylin-ops-agent-worker[3027100]:   from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+Jun 22 10:51:26 win000k10091 systemd[1]: Stopping Kylin Ops Agent Worker...
+Jun 22 10:51:26 win000k10091 systemd[1]: kylin-ops-agent-worker.service: Deactivated successfully.
+Jun 22 10:51:26 win000k10091 systemd[1]: Stopped Kylin Ops Agent Worker.
+Jun 22 10:51:46 win000k10091 systemd[1]: Started Kylin Ops Agent Worker.
+Jun 22 10:51:48 win000k10091 kylin-ops-agent-worker[3033874]: /opt/kylin-ops-agent/venv/lib64/python3.11/site-packages/langgraph/cache/base/__init__.py:8: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+Jun 22 10:51:48 win000k10091 kylin-ops-agent-worker[3033874]:   from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+Jun 22 10:58:04 win000k10091 sudo[3038085]: kylin-agent : PWD=/ ; USER=root ; COMMAND=/usr/local/bin/kylin-agent-sudo-wrapper file-delete /var/log/kylin-agent-sim

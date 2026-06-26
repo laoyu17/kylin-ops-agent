@@ -1,0 +1,221 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import difflib
+import os
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import tomllib
+
+
+SERVICE_RE = re.compile(r"^[A-Za-z0-9_.@-]+$")
+META_CHARS = re.compile(r"[;&|`$<>]")
+
+
+def load_allowlist() -> dict:
+    path = Path("/etc/kylin-ops-agent/sudo-wrapper-allowlist.toml")
+    if not path.exists():
+        raise ValueError(f"allowlist missing: {path}")
+    with path.open("rb") as handle:
+        data = tomllib.load(handle)
+    required = {"enabled_commands", "allowed_roots", "allowed_services", "max_journal_tail_lines", "max_journal_vacuum_days"}
+    missing = sorted(required - data.keys())
+    if missing:
+        raise ValueError(f"allowlist missing required fields: {', '.join(missing)}")
+    if "*" in data.get("allowed_services", []):
+        raise ValueError("wildcard allowed_services is forbidden")
+    return data
+
+
+def die(message: str) -> int:
+    print(message, file=sys.stderr)
+    return 2
+
+
+def is_command_enabled(name: str, allowlist: dict) -> bool:
+    return name in allowlist["enabled_commands"]
+
+
+def validate_service(service: str, allowlist: dict) -> None:
+    if not SERVICE_RE.match(service):
+        raise ValueError("invalid service name")
+    allowed = allowlist.get("allowed_services", [])
+    if service not in allowed:
+        raise ValueError("service not in allowlist")
+
+
+def resolve_path(path: str, allowlist: dict, allow_missing: bool = False) -> Path:
+    if ".." in path or META_CHARS.search(path):
+        raise ValueError("unsafe path")
+    candidate = Path(path)
+    if allow_missing:
+        resolved = candidate.parent.resolve(strict=True) / candidate.name
+    else:
+        resolved = candidate.resolve(strict=True)
+    roots = [Path(root).resolve(strict=True) for root in allowlist["allowed_roots"]]
+    allowed = False
+    for root in roots:
+        try:
+            resolved.relative_to(root)
+            allowed = True
+            break
+        except ValueError:
+            continue
+    if not allowed:
+        raise ValueError("path outside allowed roots")
+    return resolved
+
+
+def assert_not_allowed_root(path: Path, allowlist: dict) -> None:
+    roots = [Path(root).resolve(strict=True) for root in allowlist["allowed_roots"]]
+    if any(path == root for root in roots):
+        raise ValueError("refusing to mutate allowed root directly")
+
+
+def run_process(argv: list[str]) -> int:
+    completed = subprocess.run(argv, check=False)
+    return completed.returncode
+
+
+def cmd_systemctl_status(args: list[str], allowlist: dict) -> int:
+    if len(args) != 1:
+        return die("usage: systemctl-status <service>")
+    validate_service(args[0], allowlist)
+    return run_process(["systemctl", "status", args[0], "--no-pager"])
+
+
+def cmd_systemctl_restart(args: list[str], allowlist: dict) -> int:
+    if len(args) != 1:
+        return die("usage: systemctl-restart <service>")
+    validate_service(args[0], allowlist)
+    return run_process(["systemctl", "restart", args[0]])
+
+
+def cmd_journal_disk_usage(args: list[str], _allowlist: dict) -> int:
+    if args:
+        return die("usage: journal-disk-usage")
+    return run_process(["journalctl", "--disk-usage"])
+
+
+def cmd_journal_tail(args: list[str], allowlist: dict) -> int:
+    if len(args) != 1:
+        return die("usage: journal-tail <lines>")
+    lines = int(args[0])
+    if lines < 1 or lines > int(allowlist["max_journal_tail_lines"]):
+        return die("invalid lines value")
+    return run_process(["journalctl", "-n", str(lines), "--no-pager"])
+
+
+def cmd_journal_vacuum_days(args: list[str], allowlist: dict) -> int:
+    if len(args) != 1:
+        return die("usage: journal-vacuum-days <days>")
+    days = int(args[0])
+    if days < 1 or days > int(allowlist["max_journal_vacuum_days"]):
+        return die("invalid days value")
+    return run_process(["journalctl", f"--vacuum-time={days}d"])
+
+
+def cmd_file_stat(args: list[str], allowlist: dict) -> int:
+    if len(args) != 1:
+        return die("usage: file-stat <path>")
+    target = resolve_path(args[0], allowlist)
+    stat = target.stat()
+    print(f"path={target}")
+    print(f"size={stat.st_size}")
+    print(f"mode={oct(stat.st_mode)}")
+    print(f"mtime={stat.st_mtime}")
+    print(f"is_dir={target.is_dir()}")
+    return 0
+
+
+def cmd_file_backup(args: list[str], allowlist: dict) -> int:
+    if len(args) != 2:
+        return die("usage: file-backup <src> <dst>")
+    src = resolve_path(args[0], allowlist)
+    dst = resolve_path(args[1], allowlist, allow_missing=True)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(src, dst)
+    print(f"backup created: {dst}")
+    return 0
+
+
+def cmd_file_delete(args: list[str], allowlist: dict) -> int:
+    if len(args) != 1:
+        return die("usage: file-delete <path>")
+    target = resolve_path(args[0], allowlist)
+    assert_not_allowed_root(target, allowlist)
+    if target.is_dir() and not target.is_symlink():
+        shutil.rmtree(target)
+        deleted_type = "directory"
+    else:
+        target.unlink()
+        deleted_type = "file"
+    print(f"path={target}")
+    print(f"deleted_type={deleted_type}")
+    return 0
+
+
+def cmd_file_diff(args: list[str], allowlist: dict) -> int:
+    if len(args) != 2:
+        return die("usage: file-diff <left> <right>")
+    left = resolve_path(args[0], allowlist)
+    right = resolve_path(args[1], allowlist)
+    left_lines = left.read_text(encoding="utf-8", errors="replace").splitlines()
+    right_lines = right.read_text(encoding="utf-8", errors="replace").splitlines()
+    diff = difflib.unified_diff(left_lines, right_lines, fromfile=str(left), tofile=str(right), lineterm="")
+    for line in diff:
+        print(line)
+    return 0
+
+
+def cmd_mm_cli_status(args: list[str], _allowlist: dict) -> int:
+    if args:
+        return die("usage: mm-cli-status")
+    return run_process(["mm-cli", "-s"])
+
+
+def cmd_mm_cli_maintenance_status(args: list[str], _allowlist: dict) -> int:
+    if args:
+        return die("usage: mm-cli-maintenance-status")
+    return run_process(["mm-cli", "-s", "-t"])
+
+
+COMMANDS = {
+    "systemctl-status": cmd_systemctl_status,
+    "systemctl-restart": cmd_systemctl_restart,
+    "journal-disk-usage": cmd_journal_disk_usage,
+    "journal-tail": cmd_journal_tail,
+    "journal-vacuum-days": cmd_journal_vacuum_days,
+    "file-delete": cmd_file_delete,
+    "file-stat": cmd_file_stat,
+    "file-backup": cmd_file_backup,
+    "file-diff": cmd_file_diff,
+    "mm-cli-status": cmd_mm_cli_status,
+    "mm-cli-maintenance-status": cmd_mm_cli_maintenance_status,
+}
+
+
+def main() -> int:
+    if os.geteuid() != 0:
+        return die("wrapper must run as root via sudo")
+    if len(sys.argv) < 2:
+        return die("missing command")
+    try:
+        allowlist = load_allowlist()
+        command = sys.argv[1]
+        handler = COMMANDS.get(command)
+        if handler is None or not is_command_enabled(command, allowlist):
+            return die("command not allowed")
+        return handler(sys.argv[2:], allowlist)
+    except FileNotFoundError as exc:
+        return die(str(exc))
+    except ValueError as exc:
+        return die(str(exc))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

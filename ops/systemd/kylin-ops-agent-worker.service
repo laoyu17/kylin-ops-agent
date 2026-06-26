@@ -1,0 +1,22 @@
+[Unit]
+Description=Kylin Ops Agent Worker
+After=network.target
+
+[Service]
+Type=simple
+User=kylin-agent
+Group=kylin-agent
+WorkingDirectory=/opt/kylin-ops-agent/current
+EnvironmentFile=-/etc/kylin-ops-agent/env
+ExecStart=/opt/kylin-ops-agent/venv/bin/kylin-ops-agent-worker
+Restart=on-failure
+RestartSec=2
+UMask=0027
+NoNewPrivileges=no
+ProtectSystem=full
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib /var/log /etc /opt
+
+[Install]
+WantedBy=multi-user.target

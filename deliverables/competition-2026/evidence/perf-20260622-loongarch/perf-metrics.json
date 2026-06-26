@@ -1,0 +1,371 @@
+{
+  "generated_at": "2026-06-22T10:45:11.086683+00:00",
+  "environment": {
+    "hostname": "win000k10091",
+    "machine": "loongarch64",
+    "python_version": "3.11.6",
+    "release": "/opt/kylin-ops-agent/releases/20260622140842-svc-restart",
+    "db_path": "/var/lib/kylin-ops-agent/app.db",
+    "cpu": {
+      "Architecture": "loongarch64",
+      "CPU(s)": "4",
+      "Model name": "Loongson-3A5000",
+      "Core(s) per socket": "4",
+      "Socket(s)": "1"
+    },
+    "mem_total_mib": 11549.6
+  },
+  "methodology": {
+    "llm_latency": "llm_call_meta rows with parse_status=OK and latency_ms not null; includes successful LLM calls from completed and failed tasks.",
+    "readonly_executor_latency": "action_runs.created_at to action_runs.updated_at for completed read-only tool actions.",
+    "mutating_executor_latency": "approval_records.created_at to action_runs.updated_at for completed mutating sudo-wrapper tool actions, excluding human approval wait.",
+    "approval_wait": "approval_requests.created_at to approval_records.created_at.",
+    "raw_model_reasoning": "not stored or read by this extractor."
+  },
+  "database_counts": {
+    "tasks": 12,
+    "llm_call_meta": 89,
+    "execution_events": 48,
+    "action_runs": 60,
+    "audit_events": 216,
+    "approval_requests": 6,
+    "approval_records": 6
+  },
+  "task_status_counts": {
+    "COMPLETED": 3,
+    "FAILED": 9
+  },
+  "llm_successful_call_count": 87,
+  "llm_total_call_count": 89,
+  "llm_by_agent": [
+    {
+      "agent": "AgentA",
+      "n": 44,
+      "latency_ms": {
+        "n": 44,
+        "avg": 18627.0,
+        "p50": 15056.0,
+        "p95": 40994.0,
+        "max": 60653.0,
+        "min": 6892.0
+      },
+      "avg_input_tokens": 13076.0,
+      "avg_output_tokens": 1645.0,
+      "models": [
+        "deepseek-v4-flash"
+      ],
+      "reasoning_efforts": [
+        "high"
+      ]
+    },
+    {
+      "agent": "AgentB",
+      "n": 34,
+      "latency_ms": {
+        "n": 34,
+        "avg": 19244.0,
+        "p50": 15586.0,
+        "p95": 34201.0,
+        "max": 66297.0,
+        "min": 7789.0
+      },
+      "avg_input_tokens": 13515.0,
+      "avg_output_tokens": 1906.0,
+      "models": [
+        "deepseek-v4-flash"
+      ],
+      "reasoning_efforts": [
+        "max"
+      ]
+    },
+    {
+      "agent": "AgentC",
+      "n": 9,
+      "latency_ms": {
+        "n": 9,
+        "avg": 16075.0,
+        "p50": 14798.0,
+        "p95": 24984.0,
+        "max": 24984.0,
+        "min": 10488.0
+      },
+      "avg_input_tokens": 4006.0,
+      "avg_output_tokens": 1708.0,
+      "models": [
+        "deepseek-v4-flash"
+      ],
+      "reasoning_efforts": [
+        "high"
+      ]
+    }
+  ],
+  "llm_by_agent_model_effort": [
+    {
+      "agent": "AgentA",
+      "model": "deepseek-v4-flash",
+      "reasoning_effort": "high",
+      "n": 44,
+      "latency_ms": {
+        "n": 44,
+        "avg": 18627.0,
+        "p50": 15056.0,
+        "p95": 40994.0,
+        "max": 60653.0,
+        "min": 6892.0
+      }
+    },
+    {
+      "agent": "AgentB",
+      "model": "deepseek-v4-flash",
+      "reasoning_effort": "max",
+      "n": 34,
+      "latency_ms": {
+        "n": 34,
+        "avg": 19244.0,
+        "p50": 15586.0,
+        "p95": 34201.0,
+        "max": 66297.0,
+        "min": 7789.0
+      }
+    },
+    {
+      "agent": "AgentC",
+      "model": "deepseek-v4-flash",
+      "reasoning_effort": "high",
+      "n": 9,
+      "latency_ms": {
+        "n": 9,
+        "avg": 16075.0,
+        "p50": 14798.0,
+        "p95": 24984.0,
+        "max": 24984.0,
+        "min": 10488.0
+      }
+    }
+  ],
+  "executor_action_latency_by_class": [
+    {
+      "class": "read_only_tools",
+      "latency_ms": {
+        "n": 38,
+        "avg": 174.4,
+        "p50": 122.0,
+        "p95": 475.9,
+        "max": 500.8,
+        "min": 42.3
+      }
+    },
+    {
+      "class": "mutating_wrapper_tools",
+      "latency_ms": {
+        "n": 3,
+        "avg": 702.4,
+        "p50": 645.9,
+        "p95": 819.5,
+        "max": 819.5,
+        "min": 641.7
+      }
+    },
+    {
+      "class": "all_completed_tool_actions",
+      "latency_ms": {
+        "n": 41,
+        "avg": 213.0,
+        "p50": 132.9,
+        "p95": 641.7,
+        "max": 819.5,
+        "min": 42.3
+      }
+    }
+  ],
+  "executor_action_latency_by_tool": [
+    {
+      "tool_name": "file.delete",
+      "latency_ms": {
+        "n": 2,
+        "avg": 730.6,
+        "p50": 641.7,
+        "p95": 819.5,
+        "max": 819.5,
+        "min": 641.7
+      }
+    },
+    {
+      "tool_name": "file.diff",
+      "latency_ms": {
+        "n": 1,
+        "avg": 469.9,
+        "p50": 469.9,
+        "p95": 469.9,
+        "max": 469.9,
+        "min": 469.9
+      }
+    },
+    {
+      "tool_name": "file.read",
+      "latency_ms": {
+        "n": 15,
+        "avg": 122.7,
+        "p50": 118.3,
+        "p95": 200.9,
+        "max": 200.9,
+        "min": 42.3
+      }
+    },
+    {
+      "tool_name": "os.find_large_files",
+      "latency_ms": {
+        "n": 8,
+        "avg": 134.8,
+        "p50": 135.4,
+        "p95": 192.9,
+        "max": 192.9,
+        "min": 50.2
+      }
+    },
+    {
+      "tool_name": "os.get_disk_usage",
+      "latency_ms": {
+        "n": 5,
+        "avg": 109.1,
+        "p50": 105.8,
+        "p95": 118.0,
+        "max": 118.0,
+        "min": 102.7
+      }
+    },
+    {
+      "tool_name": "os.get_failed_services",
+      "latency_ms": {
+        "n": 4,
+        "avg": 98.1,
+        "p50": 96.7,
+        "p95": 108.4,
+        "max": 108.4,
+        "min": 90.5
+      }
+    },
+    {
+      "tool_name": "os.get_recent_journal",
+      "latency_ms": {
+        "n": 1,
+        "avg": 475.9,
+        "p50": 475.9,
+        "p95": 475.9,
+        "max": 475.9,
+        "min": 475.9
+      }
+    },
+    {
+      "tool_name": "service.restart",
+      "latency_ms": {
+        "n": 1,
+        "avg": 645.9,
+        "p50": 645.9,
+        "p95": 645.9,
+        "max": 645.9,
+        "min": 645.9
+      }
+    },
+    {
+      "tool_name": "service.status",
+      "latency_ms": {
+        "n": 4,
+        "avg": 456.1,
+        "p50": 440.6,
+        "p95": 500.8,
+        "max": 500.8,
+        "min": 439.5
+      }
+    }
+  ],
+  "completed_task_decomposition": [
+    {
+      "task_id": "task_8202a23fe586",
+      "total_ms": 328972.0,
+      "llm_sum_ms": 195439,
+      "executor_ms": 1653.0,
+      "approval_wait_ms": 129789.0,
+      "other_orchestration_ms": 2092.0,
+      "llm_calls": 10,
+      "actions": 7
+    },
+    {
+      "task_id": "task_4dc438520c15",
+      "total_ms": 112563.0,
+      "llm_sum_ms": 77388,
+      "executor_ms": 1325.0,
+      "approval_wait_ms": 32543.0,
+      "other_orchestration_ms": 1307.0,
+      "llm_calls": 6,
+      "actions": 5
+    },
+    {
+      "task_id": "task_3e145d239503",
+      "total_ms": 122553.0,
+      "llm_sum_ms": 119024,
+      "executor_ms": 2097.0,
+      "approval_wait_ms": 232.0,
+      "other_orchestration_ms": 1201.0,
+      "llm_calls": 8,
+      "actions": 5
+    }
+  ],
+  "resource_sampling": {
+    "samples": 20,
+    "interval_sec": 0.5,
+    "api_service": "kylin-ops-agent-api.service",
+    "api_pid": 3149131,
+    "worker_service": "kylin-ops-agent-worker.service",
+    "worker_pid": 3149132,
+    "healthz_ms": {
+      "n": 20,
+      "avg": 2.08,
+      "p50": 1.93,
+      "p95": 2.23,
+      "max": 4.69,
+      "min": 1.79
+    },
+    "tools_ms": {
+      "n": 20,
+      "avg": 43.02,
+      "p50": 42.94,
+      "p95": 43.5,
+      "max": 43.52,
+      "min": 42.51
+    },
+    "api_cpu_pct": {
+      "n": 20,
+      "avg": 0.2,
+      "p50": 0.2,
+      "p95": 0.2,
+      "max": 0.2,
+      "min": 0.2
+    },
+    "api_rss_mib": {
+      "n": 20,
+      "avg": 123.14,
+      "p50": 123.14,
+      "p95": 123.14,
+      "max": 123.14,
+      "min": 123.14
+    },
+    "worker_cpu_pct": {
+      "n": 20,
+      "avg": 0.1,
+      "p50": 0.1,
+      "p95": 0.1,
+      "max": 0.1,
+      "min": 0.1
+    },
+    "worker_rss_mib": {
+      "n": 20,
+      "avg": 117.53,
+      "p50": 117.53,
+      "p95": 117.53,
+      "max": 117.53,
+      "min": 117.53
+    },
+    "token_source": "env_or_env_file"
+  }
+}
